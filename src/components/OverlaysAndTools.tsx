@@ -155,8 +155,8 @@ function DesktopCursor() {
 }
 
 /**
- * Compact Desktop Utility Dock (bottom-right) for Theme, INR/USD, KG/LB, Saved, and Compare.
- * Keeps the top Header strictly faithful to the 3-zone contract while giving instant access on all pages.
+ * Compact Desktop Utility Dock (bottom-left) for Theme, INR/USD, KG/LB, Saved, and Compare.
+ * Keeps the top Header strictly faithful to the 3-zone contract and leaves bottom-right clear for the voice widget.
  */
 function DesktopUtilityDock() {
   const {
@@ -175,7 +175,7 @@ function DesktopUtilityDock() {
   return (
     <aside
       aria-label="Club display preferences and saved tools"
-      className="fixed right-6 bottom-6 z-30 hidden items-center divide-x divide-[var(--eg-border)] border border-[var(--eg-border)] bg-[var(--eg-glass)] backdrop-blur-md lg:flex"
+      className="fixed left-6 bottom-6 z-30 hidden items-center divide-x divide-[var(--eg-border)] border border-[var(--eg-border)] bg-[var(--eg-glass)] backdrop-blur-md lg:flex"
     >
       <button
         type="button"
