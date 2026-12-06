@@ -1,0 +1,6 @@
+{
+  "name": "The Expert Gym – Ludhiana",
+  "description": "Premium fitness and performance-training club in Jamalpur, Ludhiana offering structured strength training, personal coaching, and transformation programmes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

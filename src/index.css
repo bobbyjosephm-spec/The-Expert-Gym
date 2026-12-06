@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   THE EXPERT GYM – CENTRAL DESIGN TOKENS
+   Palette: Near-black #0B0B0C | Warm Charcoal #161514 | Graphite #242424
+            Smoke #33312F | Champagne Ivory #E9E3D8 | Warm White #F7F5F0
+            Premium Brass #B99A62 | Muted Grey #92908D
+   ========================================================================== */
+
+:root {
+  /* Light Theme — Architectural Warm Alabaster */
+  --eg-bg: #f7f5f0;
+  --eg-surface: #efece6;
+  --eg-surface-elevated: #ffffff;
+  --eg-border: #d6d0c4;
+  --eg-border-subtle: rgba(11, 11, 12, 0.1);
+  --eg-ink-strong: #0b0b0c;
+  --eg-ink: #242424;
+  --eg-muted: #5d5b58;
+  --eg-brass: #8c6f38;
+  --eg-brass-soft: rgba(140, 111, 56, 0.14);
+  --eg-brass-hairline: rgba(140, 111, 56, 0.42);
+  --eg-glass: rgba(247, 245, 240, 0.82);
+  --eg-glass-border: rgba(140, 111, 56, 0.28);
+  --eg-inverse-bg: #0b0b0c;
+  --eg-inverse-ink: #f7f5f0;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Theme (Default) — Cinematic Performance Luxury */
+  --eg-bg: #0b0b0c;
+  --eg-surface: #161514;
+  --eg-surface-elevated: #242424;
+  --eg-border: #33312f;
+  --eg-border-subtle: rgba(233, 227, 216, 0.1);
+  --eg-ink-strong: #f7f5f0;
+  --eg-ink: #e9e3d8;
+  --eg-muted: #92908d;
+  --eg-brass: #b99a62;
+  --eg-brass-soft: rgba(185, 154, 98, 0.14);
+  --eg-brass-hairline: rgba(185, 154, 98, 0.38);
+  --eg-glass: rgba(11, 11, 12, 0.72);
+  --eg-glass-border: rgba(185, 154, 98, 0.26);
+  --eg-inverse-bg: #f7f5f0;
+  --eg-inverse-ink: #0b0b0c;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--eg-bg);
+    color: var(--eg-ink);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--eg-bg);
+    color: var(--eg-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Oswald", Impact, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-spec {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--eg-brass);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--eg-brass);
+    color: #0b0b0c;
+  }
+}
+
+/* Hairline brass divider */
+.eg-hairline {
+  border-color: var(--eg-border);
+}
+
+.eg-brass-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--eg-brass-hairline) 15%,
+    var(--eg-brass) 50%,
+    var(--eg-brass-hairline) 85%,
+    transparent 100%
+  );
+}
+
+/* Brass underline slide hover */
+.eg-link-underline {
+  position: relative;
+}
+
+.eg-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--eg-brass);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eg-link-underline:hover::after,
+.eg-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle film grain overlay (non-blocking pointer-events) */
+.eg-film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Horizontal scrollbar concealment for programme collection strips */
+.eg-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.eg-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fluid typography helpers */
+.eg-hero-title {
+  font-size: clamp(2.85rem, 6.4vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+}
+
+.eg-section-title {
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+}
+
+.eg-meta-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
